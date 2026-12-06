@@ -1,14 +1,32 @@
 # Prakhar: facts for the email
 
-Everything here matches the attached CV (`assets/Prakhar_Pandey.pdf`). If a number changes, change it here and in the CV together, so the email and the CV never disagree.
+Everything here matches the Job CV (`assets/Prakhar_Pandey.pdf`). If a number changes, change it here and in the CV together, so the email and the CV never disagree.
 
-## CV fingerprint (the only CV allowed)
+## CVs (the only two allowed)
 
-- File: `assets/Prakhar_Pandey.pdf` (version made 16 Nov 2026, says Carrerlift 40,000+ users)
-- sha256: `37dfc88cbd1f3af669ae143deba0c577443966c2c4b7c1f1a1259e655dced16a`
-- Size: 117,744 bytes
-- Old CVs with the same filename are in his Gmail (e.g. a Sep 2026 one saying 10,000+ users, ~95 KB). Never attach those.
-- To update: replace the PDF, then update the sha256, size and numbers here.
+**Job CV (default)**: `assets/Prakhar_Pandey.pdf`, version made 5 Dec 2026
+- sha256: `97e4de77f8976a3d89aad3a339c4f96a76204e828fe250afe7fd2e28673d312b`
+- Size: 82,672 bytes
+- Says Carrerlift 50,000+ users, 200+ paying. The email numbers come from this CV.
+
+**Research CV**: `assets/Prakhar_Pandey_Research.pdf`, version made 27 Oct 2026
+- sha256: `d683f2cfdc4270daa6e8e6c376470270a10423096eef52bf52eef25a25c1c9f5`
+- Size: 97,667 bytes
+- Leads with the NeurIPS paper, GRPO and RAIVN. Older Carrerlift numbers (30,000+ users), so in research emails don't mention Carrerlift's user count unless this CV gets updated.
+
+Older CVs with the same filenames are in his Gmail (Sep 2026 says 10,000+, Nov 2026 says 50,000+). Never attach those.
+
+To update a CV: replace the PDF in `assets/` with the same name, then update its sha256, size, date and numbers here.
+
+### Which CV to attach
+
+Use the **Research CV** only when one of these is true:
+- The company is an AI research lab or does research-first work (frontier labs, applied research groups, academic spinouts)
+- The product is evals, benchmarks, agent reliability, safety, or interpretability
+- The role title has Research in it (Research Engineer, Research Scientist, Member of Technical Staff at a research lab)
+- The recipient is a professor or a PhD researcher
+
+Everything else gets the **Job CV**. If you're unsure, use the Job CV. Say which CV you used, and why, in the report line.
 
 ## Links (footer, always all four)
 
@@ -28,7 +46,7 @@ Everything here matches the attached CV (`assets/Prakhar_Pandey.pdf`). If a numb
 
 ## Proof bank
 
-**Carrerlift**: solo-built AI career platform, 40,000+ organic users with zero paid acquisition, 200+ paying users. Matching backend: resume parsing, embeddings, vector search (Supabase pgvector), LLM re-ranking over live jobs. Pipeline refreshes 3,500+ openings every 12 to 24 hours at near-zero infra cost.
+**Carrerlift**: solo-built AI career platform, 50,000+ organic users with zero paid acquisition, 200+ paying users. Matching backend: resume parsing, embeddings, vector search (Supabase pgvector), LLM re-ranking over live jobs. Pipeline refreshes 3,500+ openings every 12 to 24 hours at near-zero infra cost.
 
 **Rowboat Labs (YC S24)**, Agentic AI Engineer intern, May to Aug 2026, remote for SF: built Skills support (agents load instruction packages and tools on demand) in Rowboat, an open-source AI coworker with 15k+ GitHub stars. Shipped ChatGPT OAuth (OAuth 2.0 + PKCE) so users run agents on their existing ChatGPT/Codex subscription. Rebuilt model selection around one shared ModelSelector used on 9 surfaces, with bring-your-own-key. 30+ merged PRs, reviewed by both co-founders.
 
@@ -50,7 +68,7 @@ Stack: Python, TypeScript, LangGraph/LangChain, MCP, RAG, pgvector, FastAPI, Nex
 
 ## Which proof for which company
 
-Pick exactly 2: the best match below, plus Carrerlift's 40,000+ users (unless Carrerlift is the best match, then pick the next one).
+Pick exactly 2: the best match below, plus Carrerlift's 50,000+ users (unless Carrerlift is the best match, then pick the next one).
 
 | What the company builds | Lead with | Then |
 |---|---|---|

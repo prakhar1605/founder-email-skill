@@ -19,7 +19,7 @@ For each person it:
 ## Setup
 
 1. Copy this folder to `~/.claude/skills/founder-email/` (Claude Code), or zip it and upload it as a skill in the Claude app.
-2. Put your CV at `assets/Prakhar_Pandey.pdf`, or rename it and update SKILL.md. It's git-ignored, so it never lands in the repo.
+2. Put your CVs in `assets/`: `Prakhar_Pandey.pdf` (job, default) and `Prakhar_Pandey_Research.pdf` (research labs, evals, professors). Then put each file's sha256 and size in `profile.md`.
 3. Edit `profile.md` with your own facts, links, and the "which proof for which company" table.
 4. Connect Gmail so drafts can be created.
 
@@ -31,7 +31,7 @@ profile.md                  facts, links, proof bank, proof-to-company map
 references/human-voice.md   anti-AI writing rules
 references/examples.md      good emails in this format
 scripts/humanize_check.py   draft linter
-assets/                     your CV (not committed)
+assets/                     job CV + research CV
 ```
 
 MIT licensed.
