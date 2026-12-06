@@ -2,6 +2,14 @@
 
 Everything here matches the attached CV (`assets/Prakhar_Pandey.pdf`). If a number changes, change it here and in the CV together, so the email and the CV never disagree.
 
+## CV fingerprint (the only CV allowed)
+
+- File: `assets/Prakhar_Pandey.pdf` (version made 16 Nov 2026, says Carrerlift 40,000+ users)
+- sha256: `37dfc88cbd1f3af669ae143deba0c577443966c2c4b7c1f1a1259e655dced16a`
+- Size: 117,744 bytes
+- Old CVs with the same filename are in his Gmail (e.g. a Sep 2026 one saying 10,000+ users, ~95 KB). Never attach those.
+- To update: replace the PDF, then update the sha256, size and numbers here.
+
 ## Links (footer, always all four)
 
 - Portfolio: https://www.prakharpandey.dev
@@ -42,7 +50,7 @@ Stack: Python, TypeScript, LangGraph/LangChain, MCP, RAG, pgvector, FastAPI, Nex
 
 ## Which proof for which company
 
-Pick 2, at most 3. Carrerlift's users go in almost every email.
+Pick exactly 2: the best match below, plus Carrerlift's 40,000+ users (unless Carrerlift is the best match, then pick the next one).
 
 | What the company builds | Lead with | Then |
 |---|---|---|

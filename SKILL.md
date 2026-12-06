@@ -7,7 +7,11 @@ description: Turn a founder's name and email into a researched, personalized col
 
 The user gives a name and an email (sometimes a co-founder to CC, a role, or a job link). You research the company for a few minutes, write a short email that sounds like Prakhar typed it himself, and save it as a **Gmail draft** with his CV attached. You never send anything.
 
-Read `profile.md` once per session. It's the only source of facts about Prakhar. Never invent a project, number, mutual friend, or "I've been using your product" story.
+Read `profile.md` once per session. It's the only source of facts about Prakhar. Every number in the email must appear in `profile.md` exactly as written. Ignore numbers from memory, older chats, or his old sent mails. If they disagree with `profile.md`, `profile.md` wins, because it matches the attached CV. Never invent a project, number, mutual friend, or "I've been using your product" story.
+
+**Two rules that matter most:**
+1. **Short.** 60 to 100 words in the body (greeting, sign-off and footer don't count). Hard cap 110. A founder reads it on a phone in 15 seconds.
+2. **Right CV.** Attach only the CV file inside this skill (`assets/Prakhar_Pandey.pdf`, fingerprint in `profile.md`). Never attach a CV found anywhere else (Gmail, Drive, old chats), even if it has the same name. See step 6.
 
 ## Input
 
@@ -41,22 +45,23 @@ Stop as soon as you have one real hook. If you find nothing specific after 5 loo
 
 ### 3. Pick the proof
 
-Use the mapping in `profile.md` → "Which proof for which company". Pick **2 or at most 3** proof points that match what this company builds. Always include Carrerlift's 40,000+ users unless it really doesn't fit. Don't list everything.
+Use the mapping in `profile.md` → "Which proof for which company". Pick **exactly 2**: the one that best matches what this company builds, plus Carrerlift's 40,000+ users. Use one number per proof. If the hook already used a proof point (say RAIVN), that counts as one of the two. Don't stack a third.
 
 ### 4. Write the email
 
 **Subject** (his standing format): `{Role} at {Company} | Prakhar, IIT Guwahati`
 - No open role found: use the closest real title for what they'd need, like `AI Engineer at {Company} | Prakhar, IIT Guwahati`.
 
-**Body: 90 to 150 words, plain sentences, in this order.**
+**Body: 60 to 100 words, three short paragraphs, nothing else.**
 
 1. `Hi {first name},`
-2. **Hook (1 to 2 sentences).** What you saw (the role, a launch, what they build), plus one honest line on why it clicks with something he's actually done. Start with what you saw, never with "I".
-3. **Who (1 sentence).** "I'm Prakhar, an AI engineer from IIT Guwahati." Then the strongest matching proof.
-4. **Proof (1 to 3 sentences).** The picked proof points, with numbers. Written as sentences, not bullets.
-5. **Location + ask (1 to 2 sentences).** Say plainly what he's open to: "I'm in India and happy to work remote on US hours, or relocate." Use onsite only if the role is onsite and that place is realistic. Then mention the CV ("CV attached.") and make one small ask ("Open to a quick chat this week?").
-6. `Thanks,` then `Prakhar`
-7. Footer line: `Portfolio · GitHub · LinkedIn · X`, each one hyperlinked (the HTML version) and written out with its URL (the plain-text version).
+2. **Paragraph 1, hook (2 sentences, under 40 words).** What you saw (the role, a launch, what they build), then one line tying it to the matching proof. Start with what you saw, never with "I". Don't explain their product back to them in detail, since they built it.
+3. **Paragraph 2, who + proof (2 sentences, under 35 words).** "I'm Prakhar, an AI engineer from IIT Guwahati." Then the second proof point, usually Carrerlift with 40,000+ users.
+4. **Paragraph 3, location + CV + ask (1 to 2 sentences, under 25 words).** For example: "I'm in India, happy to work remote on your hours or relocate. CV attached. Quick chat this week?" Mention onsite only if the role is onsite and the place is realistic.
+5. `Thanks,` then `Prakhar`
+6. Footer line: `Portfolio · GitHub · LinkedIn · X`, each one hyperlinked (the HTML version) and written out with its URL (the plain-text version).
+
+**Cutting list.** If you're over 100 words, cut in this order: the second clause of the hook, any explanation of how their product works, adjectives, "also", the second sentence of the ask. Never cut the location line or the CV mention.
 
 ### 5. Make it sound human
 
@@ -69,10 +74,10 @@ Follow `references/human-voice.md`. The non-negotiables:
 Then save the subject and body to a temp file and run:
 
 ```bash
-python3 {skill_dir}/scripts/humanize_check.py /tmp/draft.txt --channel email
+python3 {skill_dir}/scripts/humanize_check.py /tmp/draft.txt --channel founder --profile {skill_dir}/profile.md
 ```
 
-Fix every FAIL. Fix WARNs unless they're on purpose. Then read it once as the founder would and cut anything that doesn't help.
+Leave the greeting, sign-off and footer out of the file. Fix every FAIL, including the word count. Fix WARNs unless they're on purpose. Then read it once as the founder would and cut anything that doesn't help.
 
 ### 6. Save as a Gmail draft (never send)
 
@@ -83,9 +88,14 @@ Use the Gmail `create_draft` tool with:
 - `htmlBody`: the same text in simple `<p>` paragraphs, with the footer as links:
   `<a href="https://www.prakharpandey.dev">Portfolio</a> · <a href="https://github.com/prakhar1605">GitHub</a> · <a href="https://www.linkedin.com/in/prakhar-pandey-56267a2a2/">LinkedIn</a> · <a href="https://x.com/PRAKHARPANDEY31">X</a>`
   Carrerlift in the body links to https://carrerlift.in.
-- `attachments`: the CV at `{skill_dir}/assets/Prakhar_Pandey.pdf`. Get its hash with `sha256sum`, then pass the content as a file reference `sha256:{hash}:{absolute path}`, with filename `Prakhar_Pandey.pdf` and mimeType `application/pdf`. If the user gave a newer CV in the chat, use that one instead.
-
-If the CV file isn't reachable, still create the draft, change "CV attached." to "Happy to send my CV.", and tell the user.
+- `attachments`: the CV from this skill, found and checked like this:
+  1. Find it: `find / -path "*founder-email*/assets/Prakhar_Pandey.pdf" 2>/dev/null | head -5`. The skill folder may be mounted somewhere like `/mnt/skills/...` or `~/.claude/skills/...`, so don't assume the path.
+  2. Check it: `sha256sum` must equal the fingerprint in `profile.md` → "CV fingerprint". If it doesn't match, it's the wrong file. Don't use it.
+  3. Attach it as a file reference: content `sha256:{hash}:{absolute path}`, filename `Prakhar_Pandey.pdf`, mimeType `application/pdf`.
+  - If the user uploads a new CV in this chat, use that one for this session, and tell them to update the skill's `assets/` and fingerprint.
+  - **Never search Gmail, Drive, or the computer for "a CV" to attach.** Old CVs with the same filename exist there, and they have outdated numbers.
+  - If the right CV can't be found or doesn't match, create the draft without an attachment, write "Happy to send my CV." instead of "CV attached.", and say clearly in the report: "CV NOT attached, skill file missing."
+- After creating the draft, verify it: call `download_gmail_attachment` with the draft's messageId and filename `?`. The error it returns lists the attachments with their sizes. The size must match the fingerprint size in `profile.md`. If it doesn't, say so in the report.
 
 **Never call send_message.** Drafts only, even if the user says "bhej do" in passing. Ask once to confirm before sending anything.
 

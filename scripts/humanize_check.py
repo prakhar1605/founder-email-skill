@@ -5,7 +5,7 @@ Usage:
     python3 humanize_check.py draft.txt --channel email
     cat draft.txt | python3 humanize_check.py - --channel linkedin-note
 
-Channels: email, followup, referral, linkedin-note, linkedin-dm
+Channels: founder, email, followup, referral, linkedin-note, linkedin-dm
 
 A first line starting with "Subject:" is checked as the subject line.
 Exit code is 1 if anything FAILs, otherwise 0.
@@ -19,6 +19,7 @@ import sys
 # channel -> (min_words, max_words, max_chars)
 LIMITS = {
     "email": (60, 160, None),
+    "founder": (55, 100, None),  # founder-email body, greeting/sign-off/footer excluded
     "followup": (15, 70, None),
     "referral": (35, 100, None),
     "linkedin-note": (10, 60, 300),
@@ -164,7 +165,8 @@ def check(raw, channel):
     if max_chars and len(body) > max_chars:
         fails.append(f"{len(body)} characters, limit for {channel} is {max_chars}")
     if wc > hi:
-        (fails if wc > hi * 1.25 else warns).append(f"{wc} words, aim for {lo}-{hi} on {channel}")
+        hard = 110 if channel == "founder" else hi * 1.25
+        (fails if wc > hard else warns).append(f"{wc} words, aim for {lo}-{hi} on {channel}")
     elif wc < lo:
         warns.append(f"only {wc} words, might be too thin for {channel} (aim {lo}-{hi})")
 
@@ -210,7 +212,7 @@ def check(raw, channel):
     # first word of body (after greeting line)
     body_lines = [l for l in body.splitlines() if l.strip()]
     content = body_lines[1:] if body_lines and re.match(r"^(hi|hey|hello|dear)\b", body_lines[0].lower()) else body_lines
-    if content and re.match(r"^i\b", content[0].strip().lower()) and channel in ("email", "linkedin-dm", "referral"):
+    if content and re.match(r"^i\b", content[0].strip().lower()) and channel in ("email", "founder", "linkedin-dm", "referral"):
         warns.append("body opens with 'I', open with them (their launch, JD line, product)")
     if body_lines and body_lines[0].lower().startswith("dear"):
         warns.append("'Dear' is stiff for startups, use 'Hi {name},'")
@@ -251,19 +253,40 @@ def check(raw, channel):
             warns.append("subject is Title Case, lowercase reads more internal")
         if re.search(r"\b(opportunit|application for|exploring|passionate|job application)", subject.lower()):
             fails.append("subject reads like a template ('opportunity', 'application for'), make it about them")
-    elif channel in ("email",):
+    elif channel in ("email", "founder"):
         warns.append("no 'Subject:' line found, add one on the first line")
 
     return wc, len(body), fails, warns
+
+
+def check_numbers(raw, profile_text):
+    """Every number-like claim in the draft must appear in the profile."""
+    norm = lambda x: x.lower().replace(",", "").replace("+", "").rstrip(".")
+    prof = norm(profile_text)
+    bad = []
+    for tok in re.findall(r"\b\d[\d,]*(?:\.\d+)?(?:\+|%|x|k)?", raw):
+        n = norm(tok)
+        if len(n.rstrip("%xk")) <= 1:  # skip single digits like "2 minutes"
+            continue
+        if re.fullmatch(r"20\d\d", n):  # years
+            continue
+        if n not in prof:
+            bad.append(tok)
+    return sorted(set(bad))
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("path", help="draft file, or - for stdin")
     ap.add_argument("--channel", default="email", choices=sorted(LIMITS))
+    ap.add_argument("--profile", help="profile.md; every number in the draft must appear in it")
     a = ap.parse_args()
     raw = sys.stdin.read() if a.path == "-" else open(a.path, encoding="utf-8").read()
     wc, chars, fails, warns = check(raw, a.channel)
+    if a.profile:
+        bad = check_numbers(raw, open(a.profile, encoding="utf-8").read())
+        if bad:
+            fails.append(f"numbers not in profile.md (wrong or made up?): {', '.join(bad)}")
     print(f"channel={a.channel} words={wc} chars={chars}")
     for f in fails:
         print(f"FAIL  {f}")
